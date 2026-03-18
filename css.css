@@ -1,0 +1,220 @@
+:root {
+    --amz-blue: #131921;
+    --amz-light: #232f3e;
+    --amz-orange: #febd69;
+    --amz-btn-yellow: #ffd814;
+    --sky: #00a8e1;
+    --equity-red: #A32A29;
+}
+
+body { font-family: 'Arial', sans-serif; margin: 0; background-color: #f3f3f3; color: #111; overflow-x: hidden; }
+
+/* --- HEADER & NAVIGATION --- */
+header {
+    background: var(--amz-blue);
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo { font-size: 22px; font-weight: bold; color: var(--sky); cursor: pointer; white-space: nowrap; }
+
+.search-box { flex-grow: 1; display: flex; max-width: 800px; }
+.search-box input { width: 100%; padding: 10px; border-radius: 4px 0 0 4px; border: none; outline: none; }
+.search-box button { background: var(--amz-orange); border: none; padding: 10px 15px; border-radius: 0 4px 4px 0; cursor: pointer; font-size: 18px; }
+
+#cart-count {
+    background: var(--amz-orange);
+    color: #111;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 12px;
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    font-weight: bold;
+}
+
+.sub-nav {
+    background: var(--amz-light);
+    color: white;
+    padding: 8px 20px;
+    display: flex;
+    gap: 20px;
+    font-size: 13px;
+    overflow-x: auto;
+}
+.sub-nav span { cursor: pointer; white-space: nowrap; padding: 5px; border: 1px solid transparent; }
+.sub-nav span:hover { border: 1px solid white; border-radius: 2px; }
+
+/* --- SIDEBAR --- */
+#sidebar {
+    position: fixed;
+    left: -300px;
+    top: 0;
+    width: 280px;
+    height: 100%;
+    background: white;
+    z-index: 3001;
+    transition: 0.3s ease;
+    box-shadow: 5px 0 15px rgba(0,0,0,0.3);
+}
+#sidebar.open { left: 0; }
+.sidebar-header { background: var(--amz-light); color: white; padding: 20px; font-size: 16px; font-weight: bold; position: relative; }
+.sidebar-close { cursor: pointer; position: absolute; right: 15px; font-size: 28px; top: 12px; }
+.sidebar-item { padding: 15px 20px; cursor: pointer; border-bottom: 1px solid #eee; transition: 0.2s; }
+.sidebar-item:hover { background: #eaeded; padding-left: 25px; }
+
+/* --- PRODUCT GRID --- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 15px;
+    padding: 20px;
+}
+.card {
+    background: white;
+    padding: 15px;
+    border: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s;
+}
+.card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+.card img { width: 100%; height: 160px; object-fit: contain; }
+.card h3 { font-size: 15px; margin: 10px 0; color: #007185; height: 45px; overflow: hidden; cursor: pointer; }
+.card h3:hover { color: #c45500; text-decoration: underline; }
+.price { font-size: 20px; font-weight: bold; margin-bottom: 10px; }
+.price::before { content: "KES "; font-size: 14px; }
+
+.add-btn {
+    background: var(--amz-btn-yellow);
+    border: 1px solid #a88734;
+    border-radius: 20px;
+    padding: 8px;
+    cursor: pointer;
+    font-size: 13px;
+}
+.add-btn:hover { background: #f7ca00; }
+
+/* --- MODALS & OVERLAYS --- */
+#overlay, #conf-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: 2500;
+}
+
+#cart-modal {
+    display: none;
+    position: fixed;
+    right: 20px;
+    top: 70px;
+    width: 320px;
+    background: white;
+    border: 1px solid #ddd;
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    z-index: 2600;
+    border-radius: 8px;
+}
+
+/* --- PAYMENT CREDENTIALS MODAL --- */
+#credentials-modal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    z-index: 4000;
+    width: 90%;
+    max-width: 380px;
+    border-top: 6px solid var(--amz-orange);
+}
+
+#credentials-modal input {
+    width: 100%;
+    padding: 12px;
+    margin: 15px 0;
+    border: 1px solid #888;
+    border-radius: 4px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.confirm-pay-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(to bottom, #f7dfa5, #f0c14b);
+    border: 1px solid #a88734;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* --- 15-MIN TIMER POPUP --- */
+#confirmation-modal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 400px;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 40px rgba(0,0,0,0.6);
+    z-index: 5001;
+    text-align: center;
+    border: 5px solid var(--equity-red);
+}
+
+.success-btn { background: #28a745; color: white; padding: 12px; border: none; border-radius: 4px; width: 100%; cursor: pointer; font-weight: bold; margin-bottom: 10px; }
+.check-btn { background: #eee; padding: 10px; border: 1px solid #ccc; width: 100%; cursor: pointer; border-radius: 4px; }
+
+/* --- ORDER HISTORY CARDS --- */
+.order-badge { background: #f0f8ff; border: 1px solid var(--sky); padding: 15px; border-radius: 8px; margin-bottom: 15px; }
+.cancel-btn { background: #cc0c39; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; margin-top: 10px; }
+
+/* BOLD SOLID BUTTONS & TEXT */
+.place-order-btn, .proceed-btn, .confirm-pay-btn, .cancel-cart-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 10px;
+    border: 3px solid #111; /* Solid Border */
+    font-weight: 900;       /* Ultra Bold */
+    text-transform: uppercase;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+.place-order-btn { background: #ffd814; color: #111; }
+.proceed-btn { background: #ffa41c; color: #111; }
+.confirm-pay-btn { background: #008a00; color: white; }
+.cancel-cart-btn { background: #f0f0f0; color: #cc0c39; border-color: #cc0c39; }
+
+#cart-modal h3, #total-display-area {
+    font-weight: 900;
+    border-bottom: 2px solid #111;
+    padding-bottom: 5px;
+}
+
+.cart-item {
+    font-weight: 700;
+    border-bottom: 1px solid #333;
+}

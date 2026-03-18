@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>SkyMarket.shop | Your One-Stop Shop</title>
+	<link rel="stylesheet" href="skymarket.css">
+</head>
+<body>
+
+<div id="overlay" onclick="closeAll()"></div>
+
+<div id="sidebar">
+	<div class="sidebar-header">
+		<span>👤 Welcome, Omuna Dortmunds</span>
+		<span class="sidebar-close" onclick="toggleSidebar()">×</span>
+	</div>
+	<div class="sidebar-item" onclick="filterCategory('Electronics')"><b>Electronics</b></div>
+	<div class="sidebar-item" onclick="filterCategory('Medical')"><b>Medical Care</b></div>
+	<div class="sidebar-item" onclick="filterCategory('Books')"><b>Books</b></div>
+	<div class="sidebar-item" onclick="filterCategory('Today\'s Deals')"><b>Today's Deals</b></div>
+	<div class="sidebar-item" onclick="filterCategory('Customer Service')"><b>My Orders / Support</b></div>
+</div>
+
+<header>
+	<div style="font-size: 20px; cursor: pointer;" onclick="toggleSidebar()">☰ All</div>
+	<div class="logo" onclick="filterCategory('All')">Sky Market</div>
+
+	<div class="search-box">
+		<input type="text" id="search-input" placeholder="Search Sky Market..." onkeyup="search()">
+		<button onclick="search()">🔍</button>
+	</div>
+
+	<div style="cursor: pointer; position: relative;" onclick="toggleCart()">
+		🛒 <span style="font-weight: bold;">Cart</span>
+		<span id="cart-count">0</span>
+	</div>
+</header>
+
+<div class="sub-nav">
+	<span onclick="filterCategory('All')">All Products</span>
+	<span onclick="filterCategory('Medical')">Medical Care</span>
+	<span onclick="filterCategory('Electronics')">Electronics</span>
+	<span onclick="filterCategory('Books')">Books</span>
+	<span onclick="filterCategory('Today\'s Deals')">Deals</span>
+	<span onclick="filterCategory('Customer Service')">Customer Service</span>
+</div>
+
+<div id="cart-modal">
+	<h3 style="margin-top:0;">Shopping Cart</h3>
+	<div id="cart-items-list"></div>
+	<hr>
+	<div style="display:flex; justify-content: space-between; font-weight: bold; font-size: 18px;">
+		<span>Total:</span>
+		<span>KES <span id="total-price">0</span></span>
+	</div>
+	<div id="cart-footer"></div>
+</div>
+
+<h2 id="view-title" style="padding: 20px 20px 0 20px; margin: 0;">All Products</h2>
+<div class="grid" id="product-grid"></div>
+
+<form id="jengaForm" action="https://v3-uat.jengapgw.io/processPayment" method="POST" style="display:none;">
+	<input type="hidden" name="token" id="jengaToken" value="YOUR_BEARER_TOKEN">
+	<input type="hidden" name="merchantCode" id="jengaMerchantCode">
+	<input type="hidden" name="currency" value="KES">
+	<input type="hidden" name="orderAmount" id="jengaAmount">
+	<input type="hidden" name="orderReference" id="jengaRef">
+	<input type="hidden" name="customerPhone" id="jengaPhone">
+	<input type="hidden" name="productDescription" value="Sky Market Purchase">
+	<input type="hidden" name="callbackUrl" value="https://yourwebsite.com/callback">
+	<input type="hidden" name="signature" id="jengaSignature">
+</form>
+
+<div id="credentials-modal">
+	<h3>Secure Checkout</h3>
+	<p>Enter your phone number to receive the M-Pesa/Equity PIN prompt.</p>
+	<input type="number" id="buyer-phone" placeholder="0712345678">
+	<button class="confirm-pay-btn" onclick="executePayment()">Confirm & Pay</button>
+	<button onclick="closeAll()" style="background:none; border:none; color:gray; cursor:pointer; margin-top:10px; width:100%;">Cancel</button>
+</div>
+
+<div id="confirmation-modal">
+	<div style="font-size: 50px; color: #28a745;">⏳</div>
+	<h2>Verify Payment</h2>
+	<p>15 minutes passed since the request to <strong id="display-phone"></strong>.</p>
+	<p>Did you receive the prompt and enter your PIN?</p>
+	<div style="display: flex; gap: 10px; margin-top: 20px;">
+		<button onclick="paymentConfirmed()" class="success-btn">Yes, I Paid</button>
+		<button onclick="closeConfirmation()" class="check-btn">Not Yet</button>
+	</div>
+</div>
+
+<div id="conf-overlay" onclick="closeConfirmation()"></div>
+
+<script src="skymarket.js"></script>
+</body>
+</html>
